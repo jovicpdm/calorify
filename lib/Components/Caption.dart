@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../Utils/Theme.dart';
 
 class Caption extends StatelessWidget {
   Caption({Key? key, required this.text}) : super(key: key);
@@ -10,7 +9,7 @@ class Caption extends StatelessWidget {
     return Text(
       text,
       textAlign: TextAlign.center,
-      style: TextStyle(fontSize: 14, color: AppColors.darkGray),
+      style: TextStyle(fontSize: 14, color: Colors.blue.shade900),
     );
   }
 }

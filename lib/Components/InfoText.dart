@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../Utils/Theme.dart';
-
 class Infotext extends StatelessWidget {
   Infotext({Key? key, required this.text, this.color}) : super(key: key);
   String text;
@@ -15,7 +13,7 @@ class Infotext extends StatelessWidget {
       style: TextStyle(
         fontWeight: FontWeight.bold,
         fontSize: 16,
-        color: color == null ? AppColors.darkGray : color,
+        color: color == null ? Colors.blue.shade900 : color,
       ),
     );
   }

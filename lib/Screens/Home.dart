@@ -8,7 +8,6 @@ import "package:hive/hive.dart";
 import 'package:hive_flutter/hive_flutter.dart';
 
 import '../Controller/Controller.dart';
-import '../Utils/Theme.dart';
 import 'Add.dart';
 
 class Home extends StatefulWidget {
@@ -42,25 +41,27 @@ class _HomeState extends State<Home> {
 
     List<dynamic> user = boxUser.values.toList();
 
+    double showCalories = user[0]["tmb"] + dailyCalories;
+
     return Scaffold(
-      backgroundColor: AppColors.lightGray,
+      backgroundColor: Colors.grey.shade200,
       appBar: AppBar(
         actions: [
           IconButton(
             onPressed: () {},
             icon: Icon(Icons.edit),
-            color: AppColors.white,
+            color: Colors.blue,
           ),
         ],
         title: Text(
           "Calorify",
           style: TextStyle(
-            color: AppColors.primaryGreen,
+            color: Colors.blue,
             fontWeight: FontWeight.bold,
             fontSize: 24,
           ),
         ),
-        backgroundColor: AppColors.lightGray,
+        backgroundColor: Colors.blue.shade50,
       ),
       body: SingleChildScrollView(
         primary: true,
@@ -70,13 +71,17 @@ class _HomeState extends State<Home> {
             children: [
               Container(
                 padding: EdgeInsets.all(24),
-                child:               Row(
+                child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
                       dailyCalories.toInt().toString() + " kcal",
-                      style: TextStyle(fontSize: 54, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 54,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blue
+                      ),
                     ),
                   ],
                 ),
@@ -96,16 +101,14 @@ class _HomeState extends State<Home> {
                     children: [
                       SmallCaption(text: "gasto"),
                       Infotext(
-                        text: caloriesConsumed.toInt().toString() + " kcal",
+                        text: caloriesRemaining.toInt().toString() + " kcal",
                       ),
                     ],
                   ),
                   Column(
                     children: [
                       SmallCaption(text: "taxa basal"),
-                      Infotext(
-                        text: caloriesConsumed.toInt().toString() + " kcal",
-                      ),
+                      Infotext(text: user[0]["tmb"].toString() + " kcal"),
                     ],
                   ),
                 ],
@@ -119,24 +122,30 @@ class _HomeState extends State<Home> {
       floatingActionButton: SpeedDial(
         icon: Icons.add,
         activeIcon: Icons.close_rounded,
-        backgroundColor: AppColors.primaryGreen,
-        foregroundColor: AppColors.lightGray,
-        overlayColor: AppColors.darkGray,
-        overlayOpacity: 0.5,
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.blue.shade50,
+        overlayColor: Colors.blue,
+        overlayOpacity: 0.1,
         children: [
           SpeedDialChild(
-            child: Icon(Icons.food_bank_outlined),
-            backgroundColor: AppColors.lightGreen,
+            child: Icon(Icons.food_bank_outlined, color: Colors.blue.shade50),
+            backgroundColor: Colors.blue,
+            labelStyle: TextStyle(
+              color: Colors.blue.shade900,
+            ),
             onTap: () {
               navigateToAdd("refeição");
             },
             label: "Refeição",
           ),
           SpeedDialChild(
-            child: Icon(Icons.run_circle_outlined),
-            backgroundColor: AppColors.lightGreen,
+            child: Icon(Icons.run_circle_outlined, color: Colors.blue.shade50),
+            backgroundColor: Colors.blue,
+            labelStyle: TextStyle(
+              color: Colors.blue.shade900,
+            ),
             onTap: () {
-              navigateToAdd("refeição");
+              navigateToAdd("atividade");
             },
             label: "Atividade",
           ),

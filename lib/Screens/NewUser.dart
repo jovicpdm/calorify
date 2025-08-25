@@ -2,12 +2,10 @@ import 'package:calorify/Components/Caption.dart';
 import 'package:calorify/Components/InputText.dart';
 import 'package:calorify/Components/PrimaryButton.dart';
 import 'package:calorify/Screens/Home.dart';
-import 'package:calorify/Utils/Theme.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:hive/hive.dart';
-
-import 'Welcome.dart';
 
 class NewUser extends StatefulWidget {
   const NewUser({super.key});
@@ -22,8 +20,11 @@ class _NewUserState extends State<NewUser> {
   final heightController = TextEditingController();
   final weightController = TextEditingController();
   final ageController = TextEditingController();
+  final goalController = TextEditingController();
 
-  String? _objective = "deficit";
+  final List<String> _options = ["déficit", "superávit", "manutenção"];
+
+  String? selectedValue;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +34,7 @@ class _NewUserState extends State<NewUser> {
           "Novo usuário",
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: AppColors.primaryGreen,
+            color: Colors.blue.shade800,
           ),
         ),
       ),
@@ -75,47 +76,47 @@ class _NewUserState extends State<NewUser> {
                           ),
                           SizedBox(height: 16),
                           Caption(text: "qual seu objetivo?"),
-                          RadioTheme(
-                            data: RadioThemeData(
-                              fillColor: MaterialStateProperty.all(
-                                AppColors.primaryGreen,
+                          SizedBox(height: 16),
+                          DropdownButtonHideUnderline(
+                            child: DropdownButton2<String>(
+                              buttonStyleData: ButtonStyleData(
+                                // elevation: 1,
+                                decoration: BoxDecoration(
+                                  color: Colors.blue.shade50,
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
                               ),
-                            ),
-                            child: Column(
-                              children: [
-                                RadioMenuButton(
-                                  value: "maintain",
-                                  groupValue: _objective,
-                                  onChanged: (selectedObjective) {
-                                    setState(() {
-                                      _objective = selectedObjective!;
-                                    });
-                                  },
-                                  child: Text("manter peso"),
-                                ),
-                                RadioMenuButton(
-                                  value: "surplus",
-                                  groupValue: _objective,
-                                  onChanged: (selectedObjective) {
-                                    setState(() {
-                                      _objective = selectedObjective!;
-                                    });
-                                  },
-                                  child: Text("ganhar peso"),
-                                ),
-                                RadioMenuButton(
-                                  value: "deficit",
-                                  groupValue: _objective,
-                                  onChanged: (selectedObjective) {
-                                    setState(() {
-                                      _objective = selectedObjective!;
-                                    });
-                                  },
-                                  child: Text("perder peso"),
-                                ),
-                              ],
+                              isExpanded: true,
+                              hint: Caption(text: "selecione seu objetivo"),
+                              items:
+                                  _options
+                                      .map(
+                                        (String item) =>
+                                            DropdownMenuItem<String>(
+                                              value: item,
+                                              child: Caption(text: item),
+                                            ),
+                                      )
+                                      .toList(),
+                              value: selectedValue,
+                              onChanged: (String? value) {
+                                setState(() {
+                                  selectedValue = value;
+                                });
+                              },
                             ),
                           ),
+                          SizedBox(height: 16),
+                          if (selectedValue == "déficit" ||
+                              selectedValue == "superávit") ...[
+                            InputText(
+                              textInputType: TextInputType.number,
+                              controller: goalController,
+                              hintText:
+                                  "qual a sua meta de " +
+                                  selectedValue.toString(),
+                            ),
+                          ],
                         ],
                       ),
                       Primarybutton(
@@ -135,7 +136,8 @@ class _NewUserState extends State<NewUser> {
                               "weight": weight,
                               "age": age,
                               "tmb": tmb,
-                              "objective": _objective,
+                              "objective": selectedValue,
+                              "goal": goalController.text,
                             };
                             boxUser.add(user).whenComplete(() {
                               ScaffoldMessenger.of(context).showSnackBar(

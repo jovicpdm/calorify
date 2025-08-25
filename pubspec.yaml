@@ -36,6 +36,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_svg: ^2.2.0
   flutter_speed_dial: ^7.0.0
+  flutter_launcher_icons: ^0.14.4
+  dropdown_button2: ^2.3.9
 
 dev_dependencies:
   flutter_test:
@@ -63,6 +65,12 @@ flutter:
   assets:
     - assets/undraw_diet.svg
     - assets/undraw_fitness-tracker.svg
+    - assets/icon.png
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/icon.png"
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -11,6 +11,5 @@ void main() async {
   await Hive.openBox("activity");
   await Hive.openBox("dailyCalories");
 
-
   runApp(const App());
 }

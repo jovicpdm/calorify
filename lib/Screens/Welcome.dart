@@ -1,7 +1,6 @@
 import 'package:calorify/Components/Caption.dart';
 import 'package:calorify/Components/PrimaryButton.dart';
 import 'package:calorify/Screens/NewUser.dart';
-import 'package:calorify/Utils/Theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -13,6 +12,7 @@ class Welcome extends StatefulWidget {
 }
 
 class _WelcomeState extends State<Welcome> {
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,12 +32,15 @@ class _WelcomeState extends State<Welcome> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text("olá, eu sou o ", style: TextStyle(fontSize: 24)),
+                    Text(
+                      "olá, eu sou o ",
+                      style: TextStyle(fontSize: 24, color: Colors.blue.shade900),
+                    ),
                     Text(
                       "Calorify",
                       style: TextStyle(
                         fontSize: 24,
-                        color: Color(0xFF4CAF50),
+                        color: Colors.blue.shade800,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -48,11 +51,14 @@ class _WelcomeState extends State<Welcome> {
                 ),
               ],
             ),
-            Primarybutton(text: "Vamos começar", onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (context) => const NewUser()),
-              );
-            },),
+            Primarybutton(
+              text: "Vamos começar",
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (context) => const NewUser()),
+                );
+              },
+            ),
           ],
         ),
       ),
