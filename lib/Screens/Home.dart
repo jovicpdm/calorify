@@ -44,7 +44,6 @@ class _HomeState extends State<Home> {
     double showCalories = user[0]["tmb"] + dailyCalories;
 
     return Scaffold(
-      backgroundColor: Colors.grey.shade200,
       appBar: AppBar(
         actions: [
           IconButton(
@@ -61,7 +60,6 @@ class _HomeState extends State<Home> {
             fontSize: 24,
           ),
         ),
-        backgroundColor: Colors.blue.shade50,
       ),
       body: SingleChildScrollView(
         primary: true,

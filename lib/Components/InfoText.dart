@@ -13,7 +13,7 @@ class Infotext extends StatelessWidget {
       style: TextStyle(
         fontWeight: FontWeight.bold,
         fontSize: 16,
-        color: color == null ? Colors.blue.shade900 : color,
+        color: color == null ? Colors.orange.shade700 : color,
       ),
     );
   }

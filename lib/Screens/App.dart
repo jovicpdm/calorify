@@ -1,6 +1,7 @@
 import 'package:calorify/Screens/Home.dart';
 import 'package:calorify/Screens/Welcome.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:hive/hive.dart';
 
@@ -24,6 +25,22 @@ class _AppState extends State<App> {
       }
     });
 
-    return MaterialApp(debugShowCheckedModeBanner: false, home: _screen);
+    return MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: "Calorify",
+        theme: ThemeData(
+          canvasColor: Colors.black,
+          scaffoldBackgroundColor: Colors.black,
+          appBarTheme: AppBarTheme(
+            backgroundColor: Colors.black,
+            elevation: 0,
+            systemOverlayStyle: SystemUiOverlayStyle(
+              statusBarColor: Colors.black,
+              statusBarIconBrightness: Brightness.light,
+            )
+          )
+        ),
+        home: _screen
+    );
   }
 }
